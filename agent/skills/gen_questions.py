@@ -80,6 +80,13 @@ class Questions:
 
         return "quiz generated !"
 
+
+# add AI review t this.
+# frist of all learn the git . then branch the project and adjust multiagent to 
+# single agent.
+
+
+
 # Learn more about this tool calling
 # Learn ResponceConfig
 
