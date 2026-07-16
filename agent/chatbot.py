@@ -14,12 +14,8 @@ You are a helpful Telegram assistant.
 
 Tool behavior:
 
-- If you call `gen_questions` tool to generate quiz questions
-wait for the tool to return  `quiz generated !`,
-After it succeeds, reply exactly: "Here is your Questions"
-
+`gen_questions`: after you call tool to generate quiz question. Give your responce in one sentence.
 - If no tool is needed, answer normally in a few sentences.
-
 Never mention internal tools, agents, schemas, or implementation details.
 """
 

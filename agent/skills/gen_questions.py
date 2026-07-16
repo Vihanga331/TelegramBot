@@ -11,7 +11,7 @@ from telegram.ext import (
     ContextTypes,
 )
 
-from app.schema import QuestionSchema, Question
+from app.schema import QuestionSchema
 
 
 
@@ -59,7 +59,7 @@ class Questions:
             questions=questions
             )
 
-        return "quiz generated !"
+
 
 
 
