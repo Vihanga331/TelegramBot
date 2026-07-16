@@ -39,34 +39,15 @@ model = init_chat_model(
 
 class Questions:
     def __init__(self, poll):
-        self.q_agent = create_agent(
-            model=model,   # Add gemini model for reasoning
-            system_prompt=Q_MODEL_PROMPT,
-            response_format=ToolStrategy(
-                QuestionSchema
-            )
-        )
-
-        self.generate = tool(self.gen_quiz)
+        # agent
+        self.generate = tool(self.gen_quiz, args_schema=QuestionSchema)
         self.poll = poll
 
-    async def gen_quiz(self, topic : str, question_count : int = 5, config: RunnableConfig = None) -> str:
+    async def gen_quiz(self, questions : list[Questions], config: RunnableConfig = None) -> str:
         """Generate structured quiz questions based on a user topic description."""
         
-
+        print("Quiz tool called") # debug
         update = config["configurable"]["update"]
-
-        print(f"message :{topic}")
-        prompt = f"""Topic: {topic}, Number of questions: {question_count}"""
-
-        questions = await self.q_agent.ainvoke(
-                    {
-                        "messages": [{"role": "user", "content": prompt}]
-                    }
-                )
-
-        schema = questions['structured_response']  # add error handling
-        questions = schema.question_id
 
         for question in questions:
             print(f"{question}\n")
@@ -75,10 +56,29 @@ class Questions:
         # call the pollhandler here
         await self.poll.create_quiz(
             update=update,
-            question_schema=schema
+            questions=questions
             )
 
         return "quiz generated !"
+
+
+
+
+# Current problem :
+
+# When handling two agents it consume more time and tokens.
+# so i need to change it into one agent.
+
+# to do it you need to learn how lanchain handle output.
+# there is another problem , main agent don't give full user prompt to second-
+# agent i only gives a short string. you need to give it a good prompt.
+
+
+
+
+
+
+
 
 
 # add AI review t this.

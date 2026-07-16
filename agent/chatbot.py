@@ -14,9 +14,9 @@ You are a helpful Telegram assistant.
 
 Tool behavior:
 
-- If you call `gen_questions` tool to generate quiz questions, do not write questions yourself.
+- If you call `gen_questions` tool to generate quiz questions
 wait for the tool to return  `quiz generated !`,
-After it succeeds, reply exactly: "Here is your quiz"
+After it succeeds, reply exactly: "Here is your Questions"
 
 - If no tool is needed, answer normally in a few sentences.
 
@@ -34,7 +34,7 @@ class ToolHandler:
 
 
 class Agent:
-    def __init__(self, poll):  # All handlers ther work with agent
+    def __init__(self, poll):  
         self.youtube = Youtube()
         self.questions = Questions(poll)
         self.tool_handler = ToolHandler()
@@ -59,6 +59,10 @@ class Agent:
                     }
                 }
             )
+
+            # handle result in here with ToolHandler
+
+
 
             # just learn that confic and realtime tool calling
             # also add memory with a database

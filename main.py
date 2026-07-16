@@ -32,4 +32,4 @@ main()
 
 
 
-# Learn Pydantic and typings 
+# Learn Pydantic and typings.

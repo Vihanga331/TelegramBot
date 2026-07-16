@@ -3,12 +3,11 @@ from telegram.ext import (
     ContextTypes
 )
 
-from app.schema import QuestionSchema, Question
+from app.schema import QuestionSchema
 
 
 class PollHandler:
-    async def create_quiz(self, update: Update, question_schema : QuestionSchema):
-        questions = question_schema.question_id
+    async def create_quiz(self, update: Update, questions : list):
         for q in questions:
             message = await update.message.reply_poll(
                 question=q.question,
