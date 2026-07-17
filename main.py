@@ -1,17 +1,7 @@
 from telegram_bot.handlers.main_handler import Bothandler
-
-from telegram import Update
-from telegram.ext import (
-                ApplicationBuilder,
-                CallbackQueryHandler,
-                CommandHandler,
-                ContextTypes,
-                MessageHandler,
-                filters
-            )
+from telegram.ext import ApplicationBuilder
 
 import telegram
-import time as t
 import os
 
 TELEGRAM_API_KEY = os.getenv("TELEGRAM_API")
@@ -31,5 +21,4 @@ bothandler = Bothandler()
 main()
 
 
-
-# Learn Pydantic and typings.
+# Debug the agent delay problem
