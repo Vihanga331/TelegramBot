@@ -59,38 +59,3 @@ class Questions:
             questions=questions
             )
 
-
-
-
-
-
-# Current problem :
-
-# When handling two agents it consume more time and tokens.
-# so i need to change it into one agent.
-
-# to do it you need to learn how lanchain handle output.
-# there is another problem , main agent don't give full user prompt to second-
-# agent i only gives a short string. you need to give it a good prompt.
-
-
-
-
-
-
-
-
-
-# add AI review t this.
-# frist of all learn the git . then branch the project and adjust multiagent to 
-# single agent.
-
-
-
-# Learn more about this tool calling
-# Learn ResponceConfig
-
-# side Quest - just learn some theory and apply them. 
-#  - Asyncrounous Programming,
-#  - Cloud Deployment
-#  - Than langchain tool

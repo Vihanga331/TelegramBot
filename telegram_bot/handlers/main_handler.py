@@ -55,7 +55,7 @@ class ChatHandler:
     async def handle_text(self, update: Update, context:ContextTypes.DEFAULT_TYPE):
         text = update.message.text
 
-        msg = await update.effective_message.reply_text("Loading...")
+        msg = await update.effective_message.reply_text("Generating content wait few Sec...")
         reply = await self.agent.chat(
             message=text,
             update=update,
