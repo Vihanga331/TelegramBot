@@ -21,4 +21,12 @@ bothandler = Bothandler()
 main()
 
 
-# Debug the agent delay problem
+# Add error handling Now, and finalize the feature and create a milestone
+
+# fix the output in polls
+
+# Current Works :
+# add short term memory to the agent.
+# handle errors.
+# add ai review button.
+

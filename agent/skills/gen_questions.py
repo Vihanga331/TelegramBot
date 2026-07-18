@@ -5,36 +5,12 @@ from langchain.tools import tool
 
 from langchain_core.runnables import RunnableConfig
 
-from telegram.ext import (
-    PollAnswerHandler,   
-    CallbackQueryHandler,
-    ContextTypes,
-)
-
 from app.schema import QuestionSchema
 
 
-
-Q_MODEL_PROMPT = """
-You generate Telegram quiz questions.
-
-Create exactly the requested number of questions about the given topic.
-
-Rules:
-- Each question must be clear and factually correct.
-- Provide exactly 4 answer options.
-- Only one option must be correct.
-- `answer_id` must be the zero-based index of the correct option.
-- Avoid duplicate questions.
-- Keep each question short enough for a Telegram poll.
-"""
-
 # "openrouter:tencent/hy3:free"
+# "google_genai:gemini-3.5-flash"
 
-model = init_chat_model(
-    "gemini-3.5-flash", 
-    model_provider="google_genai",
-)
 
 
 class Questions:
@@ -46,7 +22,6 @@ class Questions:
     async def gen_quiz(self, questions : list[Questions], config: RunnableConfig = None) -> str:
         """Generate structured quiz questions based on a user topic description."""
         
-        print("Quiz tool called") # debug
         update = config["configurable"]["update"]
 
         for question in questions:
@@ -59,3 +34,4 @@ class Questions:
             questions=questions
             )
 
+        return "quiz_completed !"
