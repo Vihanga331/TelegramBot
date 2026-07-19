@@ -1,4 +1,3 @@
-# import argparse
 import os
 
 from googleapiclient.discovery import build

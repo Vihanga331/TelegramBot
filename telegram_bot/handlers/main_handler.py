@@ -11,7 +11,8 @@ from telegram.ext import (
 
 from agent.chatbot import Agent
 from .poll import PollHandler
-
+from telegramify_markdown import markdownify
+from telegram.constants import ParseMode
 
 # Handling user states.
 class UserState:
@@ -56,21 +57,23 @@ class ChatHandler:
         text = update.message.text
 
         msg = await update.effective_message.reply_text("Generating content wait few Sec...")
-        reply = await self.agent.chat(
+        response = await self.agent.chat(
             message=text,
             update=update,
             context=context,
             )
 
-        await msg.edit_text(reply)
-
+        # await msg.delete()
+        message = markdownify(response)
+        await msg.edit_text(
+            text=message, 
+            parse_mode=ParseMode.MARKDOWN_V2
+            )
+            
 
 # Settings command handler
 class SettingsHandler:
-    def __init__(self):
-        pass
-
-    async def settings(self, update: Update ,context: ContextTypes):
+    async def settings(self, update: Update):
         keyboard = [
             [
                 InlineKeyboardButton(

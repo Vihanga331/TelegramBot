@@ -10,7 +10,6 @@ def main():
     try:
         app = ApplicationBuilder().token(TELEGRAM_API_KEY).build()
 
-        # All handler are called in here
         bothandler.register(app)
         app.run_polling()
     
@@ -20,13 +19,4 @@ def main():
 bothandler = Bothandler()
 main()
 
-
-# Add error handling Now, and finalize the feature and create a milestone
-
-# fix the output in polls
-
-# Current Works :
-# add short term memory to the agent.
-# handle errors.
-# add ai review button.
 

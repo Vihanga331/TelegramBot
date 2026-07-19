@@ -1,11 +1,4 @@
 from telegram import Update
-from telegram.ext import (
-    ContextTypes
-)
-
-from app.schema import QuestionSchema
-
-
 class PollHandler:
     async def create_quiz(self, update: Update, questions : list):
         for q in questions:
@@ -18,27 +11,4 @@ class PollHandler:
                 explanation=q.explanation,
             )
 
-        
-
-        
-        # context.bot_data[message.poll.id] = {
-        #     "chat_id": update.effective_chat.id,
-        #     "message_id": message.message_id,
-        # }
-        
-
-
-    # async def receive_answer(
-    #         self,
-    #         update: Update,
-    #         context: ContextTypes.DEFAULT_TYPE,
-    #     ):
-    #         """Called whenever a user votes."""
-
-    #         answer = update.poll_answer
-
-    #         print(f"User ID      : {answer.user.id}")
-    #         print(f"Poll ID      : {answer.poll_id}")
-    #         print(f"Selected     : {answer.option_ids}")
-
-
+# parse_mode=ParseMode.MARKDOWN_V2
