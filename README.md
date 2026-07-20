@@ -1,4 +1,3 @@
-<<<<<<< HEAD
 ### Version 1.0v alpha  
 
  please be concern ! this release is for testing purpose only. you can't add extra api keys. in this this release so please download another one.
